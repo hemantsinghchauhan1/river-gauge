@@ -1,9 +1,7 @@
 // Render matched readings on a shared UTC date axis. No interpolation between visits.
 function renderHistory(station,rows){
-  const box=$('timeline'),output=$('observation'),years=Number($('period').value);
-  const last=rows.length?new Date(rows[rows.length-1][3]):null;
-  if(last)last.setUTCFullYear(last.getUTCFullYear()-years);
-  const data=rows.filter(r=>!years||Date.parse(r[3])>=last.getTime());
+  const box=$('timeline'),output=$('observation');
+  const data=rows;
   const n=data.length;
   $('exportPlot').disabled=!n;
   box.replaceChildren();

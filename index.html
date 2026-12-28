@@ -1,12 +1,33 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>River Gauge · Field explorer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#122f40;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main,header div{max-width:1180px;margin:auto;padding:0 4%}header{background:#0d3040;color:white}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header div{padding-block:19px}strong{font-size:20px;letter-spacing:-.6px}svg{vertical-align:middle;margin-right:10px}header span{color:#bee6df;font-size:13px}h1{font-size:clamp(30px,4vw,45px);letter-spacing:-1.6px;line-height:1.15;margin:30px 0 8px}p,small{color:#536b78}p{margin:5px 0 20px}article,.cards{border:1px solid #dae5e7;background:white;border-radius:16px;padding:22px;margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.cards b{display:block;font-size:26px;letter-spacing:-.8px}.cards div{padding-left:14px;border-left:3px solid #59b9ac}a{color:#006c63;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}input,select,button,.download{font:inherit;border:1px solid #c9d9df;background:white;border-radius:8px;padding:10px;color:inherit;max-width:100%}button,.download{cursor:pointer}.download{background:#006e65;color:white;border:0;padding-inline:16px}#search{width:145px}.tools{display:flex;gap:8px;flex-wrap:wrap}h2{margin:12px 0 0;font-size:22px}label{font-size:14px;cursor:pointer}input{accent-color:#007e73}canvas{width:100%;height:385px;display:block;touch-action:pan-y}#readout{font:14px monospace;color:#006e65;min-height:30px}.dot{display:inline-block;width:10px;height:10px;background:#008476;border-radius:50%}.gray{background:#899eb1}details{margin:20px 0 40px;padding:0 8px}summary{cursor:pointer;font-weight:bold}hr{border:0;border-top:1px solid #e6ecef;margin:18px 0}@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}article,.cards{padding:14px}canvas{height:315px}.cards b{font-size:22px}header span{display:none}}
+
+#dates{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px}
+#dates label{display:grid;gap:4px;margin:0;color:#355768}
+#dates input{min-width:135px;background:#f7fafb}
+#sheet{overflow:auto;max-height:520px;border:1px solid #dce7e9;border-radius:9px}
+table{font-size:13px;white-space:nowrap;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;border-bottom:1px solid #e1e9eb;text-align:left}
+th{background:#143c4d;color:white;position:sticky;top:0;z-index:2;font-weight:500}
+td:nth-child(4),td:nth-child(5){text-align:right;color:#075a56;font-weight:600}
+tbody tr:nth-child(even){background:#f4f8fa}tbody tr:hover{background:#e4f4ef}
+td button{padding:3px 9px;color:#006b60;background:transparent}
+button:disabled{opacity:.5;cursor:default}
+#tableNote{margin:12px 0;color:#365564}
+#pageBar{margin-top:14px}
+#dateError{color:#ad3521}
+@media(max-width:550px){#dates label{max-width:100%}#dates input{width:145px}#sheet{max-height:420px}}
 </style>
 <header><div><strong><svg width="36" height="30" viewBox="0 0 36 30" fill="none" stroke="#6ce3c7" stroke-width="3"><path d="M1 8Q9 1 18 8T35 8M1 15Q9 8 18 15T35 15M1 22Q9 15 18 22T35 22"/></svg>River Gauge</strong><span>USGS FIELD MEASUREMENTS &nbsp; / &nbsp; 29 DEC 2026</span></div></header>
 <main><h1>Explore river discharge</h1><div class=row><p>Compare gauge height and discharge recorded during the same field visit.</p><a href="summary.csv" download>Station summary ↓</a></div>
 <div class=cards><div><small>USGS stations</small><b>531</b></div><div><small>Matched pairs</small><b>257,472</b></div><div><small>Screened pairs</small><b>75,314</b></div><div><small>Groups for review</small><b>5,251</b></div></div>
 <article><div class=row><div class=tools><input id=search type=search aria-label="Search station number" placeholder="Find gauge ID" maxlength=13><select id=site aria-label="Gauge"></select><button id=prev aria-label="Previous gauge">‹</button><button id=next aria-label="Next gauge">›</button></div><a id=csv class=download download>Full station CSV ↓</a></div><hr>
 <div class=row><h2 id=title></h2><div><label><input type=checkbox id=strict> Screened only</label> &nbsp; <label><input type=checkbox id=cut> Through 2025</label></div></div>
+<div id=dates>
+<label>Show<select id=mode><option value="all">All dates</option><option value="day">Single date</option><option value="range">Date range</option></select></label>
+<label id=startWrap><span id=startText>From</span><input type=date id=startDate min="1700-01-01" max="2026-12-31"></label>
+<label id=endWrap>To<input type=date id=endDate min="1700-01-01" max="2026-12-31"></label>
+<button id=resetDates>Clear filters</button></div><p id=dateError role=status></p>
 <div class=row><small id=info aria-live=polite></small><small><i class=dot></i> Screened &nbsp; <i class="dot gray"></i> Other pairs</small></div>
 <canvas id=chart aria-label="Scatter plot of discharge in cubic metres per second versus gauge height in metres"></canvas>
 <div class=row><div id=readout></div><a id=source target=_blank rel=noopener>View on USGS ↗</a></div></article>
@@ -18,5 +39,14 @@
 <div id=observation style="background:#eff7f7;padding:12px;border-radius:8px;font-variant-numeric:tabular-nums"></div>
 <small>Each dot represents a field measurement. Both panels share the same dates. Gaps indicate periods without plotted measurements.</small>
 </article>
+<article id=records>
+<div class=row><div><small style="letter-spacing:1.4px;color:#007769;font-weight:700">DATA TABLE</small><h2 style="margin:0" id=tableTitle>Field readings</h2></div><div class=tools>
+<button id=filtered class=download>Excel · selection ↓</button><button id=entire>Excel · full station ↓</button></div></div>
+<div class=row style="margin-top:14px"><label><input type=checkbox id=calendar> Include days without readings</label><div class=tools><select id=order aria-label="Date order"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select><select id=limit aria-label="Rows per page"><option>25</option><option>100</option><option>500</option><option value="all">All readings (max 2,000 per page)</option></select><button id=editDates>Edit dates ↑</button></div></div>
+<p id=tableNote aria-live=polite></p>
+<div id=saveExcel style="margin-bottom:10px;overflow-wrap:anywhere"></div><div id=sheet><table aria-label="USGS field readings"><thead><tr><th>Export</th><th>Date (UTC)</th><th>Time</th><th>Height (m)</th><th>Flow (m³/s)</th><th>Method</th><th>Quality</th><th>H status</th><th>Q status</th><th>Measurement #</th><th>Screened</th><th>Visit ID</th></tr></thead><tbody id=bodyRows></tbody></table></div>
+<div class=row id=pageBar><small id=pageInfo></small><div class=tools><button id=backPage>Previous</button><button id=nextPage>Next</button></div></div>
+<p style="margin:12px 0 0"><small>Field visits are irregular. Blank days have no matching pair in this dataset. Multiple readings on a date are kept separately. Selection exports cover all matching rows across pages.</small></p>
+</article>
 <details><summary>How were measurements paired and screened?</summary><p>Each pair matches one mean gauge height with one discharge by station, field visit ID and recorded UTC time. Multiple times within one visit remain separate. Ambiguous and incomplete groups are in the <a href="review.csv" download>review CSV</a>.</p><p>The optional screen keeps approved records with nonnegative discharge, a Fair, Good or Excellent rating, and a mid-section or acoustic Doppler current profiler measurement. It excludes dates before 1850 because one record at USGS-02064000 is dated 1710. The full CSV retains all matched pairs. Gauge datum changes and ice conditions still need review.</p><a href="https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements">USGS field measurements ↗</a></details></main>
-<script src="points.js"></script><script src="history.js"></script><script src="app.js"></script></html>
+<script src="points.js"></script><script src="history.js"></script><script src="vendor/exceljs.min.js"></script><script src="readings.js"></script><script src="app.js"></script></html>
