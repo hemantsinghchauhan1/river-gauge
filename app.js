@@ -13,11 +13,13 @@ function draw(){
   $('csv').hidden=$('source').hidden=!s;
   $('title').textContent=s||'No matching gauge';
   $('info').textContent=$('readout').textContent='';
+  $('history').hidden=!s;
   if(!s)return;
   $('csv').href='stations/'+s+'.csv';
   $('source').href='https://waterdata.usgs.gov/monitoring-location/'+s.slice(5)+'/';
   const rows=points[s].filter(p=>(!$('strict').checked||p[2])&&(!$('cut').checked||p[3]<'2026'));
   $('info').textContent=rows.length+' pairs shown'+(rows.length?'  ·  '+rows[0][3]+' to '+rows[rows.length-1][3]:' — try clearing a filter');
+  renderHistory(s,rows);
   if(!rows.length)return;
   const xs=rows.map(p=>p[0]),ys=rows.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(0,...ys),dx=Math.max(...xs)-x0||1,dy=Math.max(0,...ys)-y0||1;
   const left=62,bottom=h-54,X=t=>left+t*(w-left-25),Y=t=>bottom-t*(bottom-38);
@@ -52,5 +54,6 @@ for(const [id,k] of [['prev',-1],['next',1]])$(id).onclick=()=>{
   if(site.length)site.selectedIndex=(site.selectedIndex+k+site.length)%site.length;
   draw();
 };
+$('period').onchange=draw;
 window.onresize=draw;
 search();

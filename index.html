@@ -10,5 +10,13 @@
 <div class=row><small id=info aria-live=polite></small><small><i class=dot></i> Screened &nbsp; <i class="dot gray"></i> Other pairs</small></div>
 <canvas id=chart aria-label="Scatter plot of discharge in cubic metres per second versus gauge height in metres"></canvas>
 <div class=row><div id=readout></div><a id=source target=_blank rel=noopener>View on USGS ↗</a></div></article>
+<article id="history" hidden>
+<div class=row><div><small style="color:#007769;font-weight:700;letter-spacing:1.6px">FIELD HISTORY</small><h2 style="margin:0">Discharge and gauge height</h2></div>
+<div class=tools><select id=period aria-label="History time range"><option value="0">Full record</option><option value="30">Last 30 years</option><option value="10">Last 10 years</option><option value="5">Last 5 years</option></select><button id=exportPlot>Download SVG ↓</button></div></div>
+<p id=caption></p>
+<div id=timeline style="position:relative;touch-action:pan-y"></div>
+<div id=observation style="background:#eff7f7;padding:12px;border-radius:8px;font-variant-numeric:tabular-nums"></div>
+<small>Each dot represents a field measurement. Both panels share the same dates. Gaps indicate periods without plotted measurements.</small>
+</article>
 <details><summary>How were measurements paired and screened?</summary><p>Each pair matches one mean gauge height with one discharge by station, field visit ID and recorded UTC time. Multiple times within one visit remain separate. Ambiguous and incomplete groups are in the <a href="review.csv" download>review CSV</a>.</p><p>The optional screen keeps approved records with nonnegative discharge, a Fair, Good or Excellent rating, and a mid-section or acoustic Doppler current profiler measurement. It excludes dates before 1850 because one record at USGS-02064000 is dated 1710. The full CSV retains all matched pairs. Gauge datum changes and ice conditions still need review.</p><a href="https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements">USGS field measurements ↗</a></details></main>
-<script src="points.js"></script><script src="app.js"></script></html>
+<script src="points.js"></script><script src="history.js"></script><script src="app.js"></script></html>
