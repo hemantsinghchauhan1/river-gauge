@@ -1,0 +1,40 @@
+Station files checked 531
+No pairs []
+Range 1710-01-01 2026-12-26
+Pair counts by station 65 1370
+channel_rows 266001
+Q_records 264619
+H_records 261072
+linked_channel 257472
+pairs 257472
+both_approved 255834
+through_2025 254323
+strict_pairs 75314
+strict_through_2025 74101
+reference_readings 72288
+multiple_pair_visits 7275
+review_groups 5251
+negative_Q 3
+missing_H 3539
+ambiguous 1704
+non_numeric 8
+Unspecified 126675
+Mid-section 82718
+None 25951
+Acoustic Doppler Current Profiler 18784
+Estimated 1055
+Flume 869
+Mixed 449
+Indirect 447
+Observed Zero Flow 344
+Volumetric 142
+Salt Dilution 32
+Weir 3
+Image velocimetry 2
+Mean-section 1
+Top five by screened count
+USGS-04040500 766 1943-04-02 2026-12-21
+USGS-03488000 755 1920-11-02 2026-10-02
+USGS-01078000 727 1918-05-13 2026-11-13
+USGS-06601000 641 1946-04-13 2026-12-21
+USGS-03471500 637 1909-03-20 2026-10-07
